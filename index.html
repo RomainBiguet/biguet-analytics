@@ -46,19 +46,32 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:15px;color:var(--mut)}
 .facts b{display:block;color:var(--ink);font-size:22px;letter-spacing:-.01em}
 .field{background:var(--blue);border-radius:22px;padding:clamp(18px,3vw,34px);position:relative}
-.check{background:var(--paper);color:var(--paperink);border-radius:6px;padding:20px 20px 16px;box-shadow:0 14px 0 -6px rgba(0,0,0,.18);font-size:14px;transform:rotate(-1.2deg)}
-@media (prefers-reduced-motion:no-preference){.check{animation:drop .7s ease-out both}@keyframes drop{from{transform:translateY(-14px) rotate(-1.2deg);opacity:0}}}
-.check .top{display:flex;justify-content:space-between;gap:10px;border-bottom:2px dashed #b9b2a2;padding-bottom:10px;margin-bottom:6px}
-.check .top b{font-size:17px}
 .mono{font-family:"Fira Mono",ui-monospace,monospace}
-.row{display:grid;grid-template-columns:minmax(0,1.5fr) 4.2em minmax(0,1fr) 5.4em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dotted #cfc8b8}
-.row:last-child{border-bottom:0}
-.row .bar{height:9px;border-radius:5px;background:#e4ddcc;position:relative;overflow:hidden}
-.row .bar i{position:absolute;inset:0 auto 0 0;background:#1F6FEB;border-radius:5px}
-.row .num{text-align:right;white-space:nowrap}
-.stamp{justify-self:end;font-size:11.5px;font-weight:700;padding:3px 7px;border-radius:5px;border:1.5px solid currentColor;white-space:nowrap;transform:rotate(-3deg)}
+.stamp{justify-self:end;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;background:color-mix(in srgb,currentColor 12%,transparent)}
+.rp{background:#fff;color:#0f172a;border-radius:16px;padding:20px;box-shadow:0 18px 40px -18px rgba(5,20,60,.55);font-size:14px}
+@media (prefers-reduced-motion:no-preference){.rp{animation:rise .6s ease-out both}@keyframes rise{from{transform:translateY(12px);opacity:0}}}
+.rp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.rp-head b{font-size:17px;display:block}
+.rp-head span{color:#5b6573;font-size:13px}
+.chip{background:#ffd84a;color:#1c1a17;font-weight:600;font-size:12px;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.rp-kpi{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin:16px 0 14px}
+.rp-kpi div{background:#f3f6fa;border-radius:10px;padding:10px 12px}
+.rp-kpi span{display:block;color:#5b6573;font-size:12px}
+.rp-kpi b{display:block;font-size:20px;letter-spacing:-.01em;white-space:nowrap}
+.rp-kpi .hl{background:#1F6FEB;color:#fff}
+.rp-kpi .hl span,.rp-kpi .hl em{color:#dbe7ff}
+.rp-kpi em{font-style:normal;font-size:12px}
+.rp-t{margin:0 0 6px;font-weight:600;font-size:13px;color:#5b6573}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) 4.6em 5.6em;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #eef1f5}
+.row .bar{height:10px;border-radius:5px;background:#eef1f5;overflow:hidden}
+.row .bar i{display:block;height:100%;background:#1F6FEB;border-radius:5px}
+.row .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#334155}
+.rp-fix{margin-top:12px;display:grid;gap:6px}
+.rp-fix div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13.5px}
+.rp-fix b{white-space:nowrap;color:#0b6b3a}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot.up{background:#0b6b3a}.dot.cut{background:#1F6FEB}
 .s-up{color:#0b6b3a}.s-keep{color:#5b6573}.s-fix{color:#b42318}.s-push{color:#1F6FEB}
-.check .tot{margin-top:10px;padding-top:10px;border-top:2px dashed #b9b2a2;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
 .money{background:var(--gold);color:#1c1a17;font-weight:700;padding:2px 8px;border-radius:5px;white-space:nowrap}
 .note{font-size:13px;color:var(--mut)}
 .field .note{color:#dbe7ff;margin:12px 4px 0}
@@ -84,6 +97,11 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .heat .day{color:var(--mut);height:auto}
 .legend{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);margin-top:10px;flex-wrap:wrap}
 .legend i{width:60px;height:9px;border-radius:5px;background:linear-gradient(90deg,#fde2cf,#c2410c)}
+.wide{grid-column:1/-1}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.mx text{font-family:"Fira Sans",sans-serif;font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.mx .q{fill:var(--mut);font-weight:600}
+.mx .ax{fill:var(--mut);font-size:12px}
 .locs .lrow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:9px 0;font-size:14.5px}
 .locs .track{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
 .locs .track i{display:block;height:100%;background:var(--blue);border-radius:7px}
@@ -116,7 +134,7 @@ footer a{color:#fff}
 .small{font-size:13px;color:#dbe7ff;margin-top:28px}
 @media (max-width:980px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.rep{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.hero,.price .wrap,.about,footer .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.links{display:none}}
-@media (max-width:520px){.grid4{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 3.6em 4.8em}.row .bar{display:none}.check{font-size:13px;padding:16px 14px 12px}.locs .lrow{grid-template-columns:6.2em minmax(0,1fr) 4em}}
+@media (max-width:520px){.grid4{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 4.4em 5.4em}.row .bar{display:none}.rp{padding:16px 14px}.rp-kpi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rp-kpi .hl{grid-column:1/-1}.locs .lrow{grid-template-columns:6.2em minmax(0,1fr) 4em}}
 </style>
 </head>
 <body>
@@ -134,12 +152,21 @@ footer a{color:#fff}
     <div class="facts"><div><b>$350</b>one-time</div><div><b>Pay only</b>if you find it useful</div><div><b>15 min</b>of your time</div></div>
   </div>
   <div class="field">
-    <div class="check" role="img" aria-label="Sample guest check showing each dish with its margin and a recommendation">
-      <div class="top"><div><b>Casa Ejemplo</b><br><span class="mono">Brickell · last 90 days</span></div><div class="mono" style="text-align:right">Table 12<br>Server 04</div></div>
+    <div class="rp" role="img" aria-label="Preview of a sample margin audit: profit per dish and the fixes found">
+      <div class="rp-head"><div><b>Margin audit</b><span>Casa Ejemplo · 3 locations · last 90 days</span></div></div>
+      <div class="rp-kpi">
+        <div class="hl"><span>Found</span><b>$33k / yr</b><em>≈ $2,750 a month</em></div>
+        <div><span>Dishes reviewed</span><b>42</b></div>
+        <div><span>Hours analyzed</span><b>2,184</b></div>
+      </div>
+      <p class="rp-t">Profit per dish per month, Brickell</p>
       <div id="check"></div>
-      <div class="tot"><span>+$1 on mains, 3 locations</span><span class="money mono" id="plus1"></span></div>
+      <div class="rp-fix">
+        <div><span class="dot up"></span>Raise Churrasco and Lomo Saltado by $2<b>+$2,300/mo</b></div>
+        <div><span class="dot cut"></span>One server less Mon–Tue, 15:00–17:00<b>+$430/mo</b></div>
+      </div>
     </div>
-    <p class="note">Sample: fictional restaurant, invented numbers. Bars show profit per dish after food cost.</p>
+    <p class="note">Sample: fictional restaurant, invented numbers. Every figure in a real audit comes from your own sales.</p>
   </div>
 </div></header>
 
@@ -155,12 +182,17 @@ footer a{color:#fff}
 </div></section>
 
 <section class="band" id="sample"><div class="wrap">
-  <div class="sample-head"><div><h2>A sample report</h2><p class="lead">This is what the delivered audit looks like, on a fictional 3-location group.</p></div><span class="tag">Sample · fictional restaurant, invented numbers</span></div>
+  <div class="sample-head"><div><h2>Inside the sample report</h2><p class="lead">Beyond profit per dish (above), the audit benchmarks your prices, maps your staffing hour by hour and compares your locations.</p><p class="note">Fictional restaurant, invented numbers.</p></div></div>
   <div class="rep">
+    <div class="panel wide">
+      <h3>Which dishes to push, fix or rework</h3>
+      <p class="note">Each dot is a main course. Further right: it sells more. Higher up: it earns more per plate.</p>
+      <div class="fig mx" id="mx"></div>
+    </div>
     <div class="panel">
-      <h3>Main courses: profit per dish</h3>
-      <p class="note">Last 90 days, Brickell. Profit per month = (price − food cost) × plates sold.</p>
-      <div class="scroll"><table class="stack"><thead><tr><th>Dish</th><th class="n">Price</th><th class="n">Plates/mo</th><th class="n">Food cost</th><th class="n">Profit/mo</th><th>Action</th></tr></thead><tbody id="dishTable"></tbody></table></div>
+      <h3>Your prices vs similar restaurants nearby</h3>
+      <p class="note">Same dish at 6 comparable Latin restaurants within 1.5 miles, from their public menus.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th>Dish</th><th class="n">You</th><th class="n">Nearby</th><th class="n">Gap</th><th>Read</th></tr></thead><tbody id="priceTable"></tbody></table></div>
     </div>
     <div class="panel">
       <h3>Sales per staff hour</h3>
@@ -177,7 +209,7 @@ footer a{color:#fff}
       <h3>One-page action plan</h3>
       <ol class="plan">
         <li><b>Raise Churrasco and Lomo Saltado by $2.</b> Both are below similar restaurants nearby and sell steadily. About $27,800 a year at Brickell alone.</li>
-        <li><b>Rework or drop Seafood Paella.</b> 41% food cost, slow to cook, lowest profit per plate.</li>
+        <li><b>Rework Seafood Paella, promote Salmon Quinoa.</b> The paella runs at 52% food cost and few guests order it; the salmon earns more per plate than the menu average but sits at the bottom of the page.</li>
         <li><b>Cut one server Mon–Tue 15:00–17:00.</b> About $5,200 a year (at $25 per staff hour), same service level.</li>
         <li><b>Train Doral on drink pairing.</b> Its check is $6.80 below Brickell, almost all of it drinks.</li>
       </ol>
@@ -241,19 +273,27 @@ footer a{color:#fff}
     {n:"Churrasco 10oz", p:34, sold:620, fc:.36, act:"Raise $2", c:"s-up"},
     {n:"Lomo Saltado", p:26, sold:540, fc:.30, act:"Raise $2", c:"s-up"},
     {n:"Pollo a la Brasa", p:22, sold:810, fc:.27, act:"Keep", c:"s-keep"},
-    {n:"Ceviche Clásico", p:21, sold:380, fc:.24, act:"Promote", c:"s-push"},
-    {n:"Salmon Quinoa", p:29, sold:300, fc:.38, act:"Keep", c:"s-keep"},
-    {n:"Seafood Paella", p:36, sold:190, fc:.41, act:"Rework", c:"s-fix"}
+    {n:"Ceviche Clásico", p:21, sold:380, fc:.24, act:"Keep", c:"s-keep"},
+    {n:"Salmon Quinoa", p:29, sold:300, fc:.30, act:"Promote", c:"s-push"},
+    {n:"Seafood Paella", p:36, sold:190, fc:.52, act:"Rework", c:"s-fix"}
   ];
   const usd = v => "$" + Math.round(v).toLocaleString("en-US");
   dishes.forEach(d => { d.profit = d.p * (1 - d.fc) * d.sold; });
   const maxP = Math.max(...dishes.map(d => d.profit));
-  document.getElementById("check").innerHTML = dishes.map(d =>
-    `<div class="row"><span>${d.n}</span><span class="num mono">$${d.p}</span><span class="bar"><i style="width:${(d.profit / maxP * 100).toFixed(0)}%"></i></span><span class="stamp ${d.c}">${d.act}</span></div>`).join("");
-  document.getElementById("dishTable").innerHTML = dishes.map(d =>
-    `<tr><td>${d.n}</td><td class="n">$${d.p}</td><td class="n">${d.sold}</td><td class="n">${Math.round(d.fc * 100)}%</td><td class="n">${usd(d.profit)}</td><td><span class="stamp ${d.c}" style="justify-self:start;display:inline-block">${d.act}</span></td></tr>`).join("");
-  const seats = 420;
-  document.getElementById("plus1").textContent = "≈ " + usd(seats * 0.7 * 360 / 1000) + "k / yr";
+  document.getElementById("check").innerHTML = [...dishes].sort((a, b) => b.profit - a.profit).map(d =>
+    `<div class="row"><span>${d.n}</span><span class="bar"><i style="width:${(d.profit / maxP * 100).toFixed(0)}%"></i></span><span class="num">${usd(d.profit)}</span><span class="stamp ${d.c}">${d.act}</span></div>`).join("");
+  const pc = [
+    {n:"Churrasco 10oz", y:34, m:37, r:"Room to raise", c:"s-up"},
+    {n:"Lomo Saltado", y:26, m:28.5, r:"Room to raise", c:"s-up"},
+    {n:"Pollo a la Brasa", y:22, m:22, r:"In line", c:"s-keep"},
+    {n:"Ceviche Clásico", y:21, m:20, r:"In line", c:"s-keep"},
+    {n:"Seafood Paella", y:36, m:33, r:"Priced high", c:"s-fix"}
+  ];
+  const money = v => "$" + (Number.isInteger(v) ? v : v.toFixed(2));
+  document.getElementById("priceTable").innerHTML = pc.map(d => {
+    const g = Math.round((d.y / d.m - 1) * 100);
+    return `<tr><td>${d.n}</td><td class="n">${money(d.y)}</td><td class="n">${money(d.m)}</td><td class="n">${g > 0 ? "+" : ""}${g}%</td><td><span class="stamp ${d.c}" style="display:inline-block">${d.r}</span></td></tr>`;
+  }).join("");
 
   const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
   const hours = [11,12,13,14,15,16,17,18,19,20,21,22];
@@ -277,6 +317,40 @@ footer a{color:#fff}
   document.getElementById("locs").innerHTML = locs.map(l =>
     `<div class="lrow"><span>${l.n}</span><span class="track"><i style="width:${(l.v / top * 100).toFixed(0)}%"></i></span><span class="mono" style="text-align:right">$${l.v.toFixed(2)}</span></div>`).join("") +
     '<p class="note" style="margin-top:12px">Doral: $6.80 less per check than Brickell. 82% of the gap is drinks.</p>';
+
+  const mx = document.getElementById("mx");
+  const qName = (x, y, tx, ty) => x >= tx ? (y >= ty ? "Star" : "Plowhorse") : (y >= ty ? "Puzzle" : "Dog");
+  const drawMx = () => {
+    const W = mx.clientWidth, H = mx.clientHeight, narrow = W < 520;
+    const m = {l: 28, r: 12, t: 12, b: 30};
+    const pts = dishes.map(d => ({n: d.n, x: d.sold, y: d.p * (1 - d.fc)}));
+    const midY = pts.reduce((a, b) => a + b.y, 0) / pts.length;
+    const midX = 0.7 * pts.reduce((a, b) => a + b.x, 0) / pts.length;
+    const x0 = 100, x1 = 900, y0 = 14, y1 = 24;
+    const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
+    const Y = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+    const L = m.l, R = W - m.r, T = m.t, B = H - m.b, cx0 = X(midX), cy0 = Y(midY);
+    const zones = [
+      {x: cx0, y: T, w: R - cx0, h: cy0 - T, f: "#0b6b3a", t: narrow ? "Keep" : "Popular and high margin: keep", ax: "end", tx: R - 10, ty: T + 20},
+      {x: L, y: T, w: cx0 - L, h: cy0 - T, f: "#1F6FEB", t: narrow ? "Promote" : "High margin, rarely ordered: promote", ax: "start", tx: L + 10, ty: T + 20},
+      {x: cx0, y: cy0, w: R - cx0, h: B - cy0, f: "#1F6FEB", t: narrow ? "Adjust price" : "Popular, low margin: adjust the price", ax: "end", tx: R - 10, ty: B - 10},
+      {x: L, y: cy0, w: cx0 - L, h: B - cy0, f: "#b42318", t: narrow ? "Rework" : "Rarely ordered, low margin: rework", ax: "start", tx: L + 10, ty: B - 10}
+    ];
+    let g = zones.map(z => `<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" fill="${z.f}" fill-opacity=".07"/>`).join("");
+    g += zones.map(z => `<text class="q" x="${z.tx}" y="${z.ty}" text-anchor="${z.ax}">${z.t}</text>`).join("");
+    g += `<text class="ax" x="${R}" y="${H - 8}" text-anchor="end">sells more →</text>`;
+    g += `<text class="ax" transform="translate(16 ${B}) rotate(-90)">earns more per plate →</text>`;
+    pts.forEach(p => {
+      const cx = X(p.x), cy = Y(p.y), right = cx < W * 0.62, above = cx > W * 0.75;
+      const col = p.x >= midX && p.y >= midY ? "#0b6b3a" : p.x < midX && p.y < midY ? "#b42318" : "#1F6FEB";
+      const lx = above ? cx : right ? cx + 12 : cx - 12, ly = above ? cy - 13 : cy + 4;
+      g += `<circle cx="${cx}" cy="${cy}" r="7" fill="${col}" stroke="var(--bg)" stroke-width="2"><title>${p.n}: ${p.x} plates a month, $${p.y.toFixed(2)} profit per plate</title></circle>`;
+      g += `<text x="${lx}" y="${ly}" text-anchor="${above ? "end" : right ? "start" : "end"}">${p.n}</text>`;
+    });
+    mx.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dishes placed by how often they sell and how much they earn per plate">${g}</svg>`;
+  };
+  const mxObs = new ResizeObserver(drawMx);
+  mxObs.observe(mx);
 }
 </script>
 </body>
