@@ -102,6 +102,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mx text{font-family:"Fira Sans",sans-serif;font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .mx .q{fill:var(--mut);font-weight:600}
 .mx .ax{fill:var(--mut);font-size:12px}
+.mx .pr{fill:var(--mut);font-weight:600}
 .locs .lrow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:9px 0;font-size:14.5px}
 .locs .track{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
 .locs .track i{display:block;height:100%;background:var(--blue);border-radius:7px}
@@ -186,7 +187,7 @@ footer a{color:#fff}
   <div class="rep">
     <div class="panel wide">
       <h3>Which dishes to push, fix or rework</h3>
-      <p class="note">Each dot is a main course. Further right: it sells more. Higher up: it earns more per plate.</p>
+      <p class="note">Each dot is a main course, with its menu price. Further right: it sells more. Higher up: it earns more per plate, after food cost.</p>
       <div class="fig mx" id="mx"></div>
     </div>
     <div class="panel">
@@ -322,8 +323,8 @@ footer a{color:#fff}
   const qName = (x, y, tx, ty) => x >= tx ? (y >= ty ? "Star" : "Plowhorse") : (y >= ty ? "Puzzle" : "Dog");
   const drawMx = () => {
     const W = mx.clientWidth, H = mx.clientHeight, narrow = W < 520;
-    const m = {l: 28, r: 12, t: 12, b: 30};
-    const pts = dishes.map(d => ({n: d.n, x: d.sold, y: d.p * (1 - d.fc)}));
+    const m = {l: narrow ? 50 : 62, r: 12, t: 12, b: narrow ? 46 : 50};
+    const pts = dishes.map(d => ({n: d.n, p: d.p, x: d.sold, y: d.p * (1 - d.fc)}));
     const midY = pts.reduce((a, b) => a + b.y, 0) / pts.length;
     const midX = 0.7 * pts.reduce((a, b) => a + b.x, 0) / pts.length;
     const x0 = 100, x1 = 900, y0 = 14, y1 = 24;
@@ -338,14 +339,21 @@ footer a{color:#fff}
     ];
     let g = zones.map(z => `<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" fill="${z.f}" fill-opacity=".07"/>`).join("");
     g += zones.map(z => `<text class="q" x="${z.tx}" y="${z.ty}" text-anchor="${z.ax}">${z.t}</text>`).join("");
-    g += `<text class="ax" x="${R}" y="${H - 8}" text-anchor="end">sells more →</text>`;
-    g += `<text class="ax" transform="translate(16 ${B}) rotate(-90)">earns more per plate →</text>`;
+    g += `<line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="var(--mut)"/><line x1="${L}" x2="${L}" y1="${T}" y2="${B}" stroke="var(--mut)"/>`;
+    (narrow ? [200, 500, 800] : [200, 300, 400, 500, 600, 700, 800]).forEach(v => {
+      g += `<line x1="${X(v)}" x2="${X(v)}" y1="${B}" y2="${B + 5}" stroke="var(--mut)"/><text class="ax" x="${X(v)}" y="${B + 19}" text-anchor="middle">${v}</text>`;
+    });
+    [16, 18, 20, 22].forEach(v => {
+      g += `<line x1="${L - 5}" x2="${L}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--mut)"/><text class="ax" x="${L - 9}" y="${Y(v) + 4}" text-anchor="end">$${v}</text>`;
+    });
+    g += `<text class="ax" x="${(L + R) / 2}" y="${H - 6}" text-anchor="middle">Plates sold per month →</text>`;
+    g += `<text class="ax" transform="translate(13 ${(T + B) / 2}) rotate(-90)" text-anchor="middle">Profit per plate →</text>`;
     pts.forEach(p => {
       const cx = X(p.x), cy = Y(p.y), right = cx < W * 0.62, above = cx > W * 0.75;
       const col = p.x >= midX && p.y >= midY ? "#0b6b3a" : p.x < midX && p.y < midY ? "#b42318" : "#1F6FEB";
       const lx = above ? cx : right ? cx + 12 : cx - 12, ly = above ? cy - 13 : cy + 4;
-      g += `<circle cx="${cx}" cy="${cy}" r="7" fill="${col}" stroke="var(--bg)" stroke-width="2"><title>${p.n}: ${p.x} plates a month, $${p.y.toFixed(2)} profit per plate</title></circle>`;
-      g += `<text x="${lx}" y="${ly}" text-anchor="${above ? "end" : right ? "start" : "end"}">${p.n}</text>`;
+      g += `<circle cx="${cx}" cy="${cy}" r="7" fill="${col}" stroke="var(--bg)" stroke-width="2"><title>${p.n} ($${p.p}): ${p.x} plates a month, $${p.y.toFixed(2)} profit per plate</title></circle>`;
+      g += `<text x="${lx}" y="${ly}" text-anchor="${above ? "end" : right ? "start" : "end"}">${narrow ? ({"Seafood Paella": "Paella", "Ceviche Clásico": "Ceviche", "Pollo a la Brasa": "Pollo"}[p.n] || p.n.split(" ")[0]) : p.n} <tspan class="pr">· $${p.p}</tspan></text>`;
     });
     mx.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dishes placed by how often they sell and how much they earn per plate">${g}</svg>`;
   };
